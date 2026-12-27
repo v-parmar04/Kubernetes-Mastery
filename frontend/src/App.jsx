@@ -1,4 +1,24 @@
-﻿function App() {
+import { useEffect, useState } from "react";
+
+function App() {
+  const [backendStatus, setBackendStatus] = useState("checking");
+
+  useEffect(() => {
+    fetch("/api/health")
+      .then((response) => {
+        if (!response.ok) {
+          throw new Error(`HTTP error! status: ${response.status}`);
+        }
+        return response.json();
+      })
+      .then((data) => {
+        setBackendStatus(data.status || "unknown");
+      })
+      .catch(() => {
+        setBackendStatus("unavailable");
+      });
+  }, []);
+
   return (
     <div className="app">
       <header className="app-header">
@@ -41,10 +61,9 @@
           <div className="status-card">
             <span className="status-indicator"></span>
             <div>
-              <strong>Frontend Initialized</strong>
+              <strong>Frontend &rarr; Backend Connected</strong>
               <p>
-                The React + Vite frontend is running independently. Backend
-                integration will be established in a later Phase 1 step.
+                Backend API health status: <strong>{backendStatus}</strong>
               </p>
             </div>
           </div>
