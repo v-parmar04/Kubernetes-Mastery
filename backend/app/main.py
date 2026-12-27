@@ -1,11 +1,9 @@
-from dotenv import load_dotenv
 from fastapi import FastAPI
+from app import config
 from app.database import get_database_connection
 
-load_dotenv()
-
 app = FastAPI(
-    title="Kubernetes Mastery API",
+    title=config.APP_NAME,
     description="Backend API for the Kubernetes Mastery application.",
     version="0.1.0",
 )
